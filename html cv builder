@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>CV Builder Pro</title>
+    <style>
+        /* ALL CSS HERE - Copy from style.css */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 15px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 20px; padding: 25px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        h1 { color: #333; font-size: 2em; margin-bottom: 5px; }
+        .subtitle { color: #666; margin-bottom: 25px; font-size: 1em; }
+        .form-section { background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+        .form-section h2 { color: #444; font-size: 1.2em; margin-bottom: 15px; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: 600; color: #555; margin-bottom: 5px; font-size: 0.9em; }
+        .form-group input, .form-group select, .form-group textarea { 
+            width: 100%; padding: 12px 14px; border: 2px solid #ddd; border-radius: 10px; 
+            font-size: 1em; transition: border-color 0.3s; font-family: inherit; background: white;
+            -webkit-appearance: none; appearance: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: #667eea;
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn-secondary { background: #6c757d; color: white; border: none; padding: 12px 20px; border-radius: 10px; cursor: pointer; font-size: 0.95em; transition: background 0.3s; margin: 5px 0; width: 100%; }
+        .btn-secondary:hover { background: #5a6268; }
+        #addExperience, #addEducation { background: #28a745; margin-top: 10px; }
+        #addExperience:hover, #addEducation:hover { background: #218838; }
+        #generateBtn { background: #667eea; color: white; border: none; padding: 16px; border-radius: 12px; font-size: 1.1em; font-weight: 600; cursor: pointer; transition: background 0.3s; width: 100%; margin: 10px 0; }
+        #generateBtn:hover { background: #5a67d8; }
+        .remove-exp, .remove-edu { background: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85em; margin-top: 8px; width: 100%; }
+        .hidden { display: none; }
+        #cvPreview { margin-top: 30px; padding-top: 25px; border-top: 3px solid #667eea; }
+        #cvContent { background: #f8f9fa; padding: 20px; border-radius: 12px; margin: 15px 0; line-height: 1.6; border: 1px solid #ddd; }
+        #cvContent h2 { color: #333; border-bottom: 2px solid #667eea; padding-bottom: 8px; margin-bottom: 15px; }
+        #cvContent h3 { color: #555; margin: 15px 0 8px 0; }
+        #cvContent ul { padding-left: 25px; margin: 8px 0; }
+        .action-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        .action-buttons button { padding: 14px; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 1em; width: 100%; }
+        #downloadPDF { background: #28a745; color: white; }
+        #copyText { background: #17a2b8; color: white; }
+        #editAgain { background: #ffc107; color: #333; }
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            .form-row { grid-template-columns: 1fr; }
+            h1 { font-size: 1.6em; }
+            .form-section { padding: 15px; }
+        }
+        /* Touch-friendly for mobile */
+        input, select, textarea, button { font-size: 16px !important; }
+        button { min-height: 48px; touch-action: manipulation; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 CV Builder Pro</h1>
+        <p class="subtitle">Create a professional CV for any job</p>
+
+        <form id="cvForm">
+            <!-- Personal Info -->
+            <section class="form-section">
+                <h2>Personal Information</h2>
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="fullName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="email" required placeholder="john@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" id="phone" placeholder="+1234567890">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" id="address" placeholder="City, Country">
+                </div>
+                <div class="form-group">
+                    <label>LinkedIn URL</label>
+                    <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                </div>
+            </section>
+
+            <!-- Job Targeting -->
+            <section class="form-section">
+                <h2>Job Targeting</h2>
+                <div class="form-group">
+                    <label>Job Title You're Applying For *</label>
+                    <input type="text" id="jobTitle" required placeholder="e.g., Software Engineer">
+                </div>
+                <div class="form-group">
+                    <label>Industry/Sector</label>
+                    <select id="industry">
+                        <option value="technology">Technology</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="finance">Finance</option>
+                        <option value="education">Education</option>
+                        <option value="creative">Creative/Design</option>
+                        <option value="sales">Sales/Marketing</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Professional Summary</label>
+                    <textarea id="summary" rows="4" placeholder="Brief overview of your experience and career goals..."></textarea>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section class="form-section">
+                <h2>Work Experience</h2>
+                <div id="experienceContainer">
+                    <div class="experience-entry">
+                        <div class="form-group">
+                            <label>Job Title *</label>
+                            <input type="text" class="exp-title" required placeholder="Senior Developer">
+                        </div>
+                        <div class="form-group">
+                            <label>Company *</label>
+                            <input type="text" class="exp-company" required placeholder="Company Name">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Start Date</label>
+                                <input type="month" class="exp-start">
+                            </div>
+                            <div class="form-group">
+                                <label>End Date</label>
+                                <input type="month" class="exp-end">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Key Achievements</label>
+                            <textarea class="exp-achievements" rows="3" placeholder="• Accomplishment 1&#10;• Accomplishment 2"></textarea>
+                        </div>
+                        <button type="button" class="remove-exp">❌ Remove</button>
+                    </div>
+                </div>
+                <button type="button" id="addExperience" class="btn-secondary">➕ Add Experience</button>
+            </section>
+
+            <!-- Education -->
+            <section class="form-section">
+                <h2>Education</h2>
+                <div id="educationContainer">
+                    <div class="education-entry">
+                        <div class="form-group">
+                            <label>Degree *</label>
+                            <input type="text" class="edu-degree" required placeholder="BSc Computer Science">
+                        </div>
+                        <div class="form-group">
+                            <label>Institution *</label>
+                            <input type="text" class="edu-institution" required placeholder="University Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Year</label>
+                            <input type="number" class="edu-year" min="1950" max="2030" placeholder="2020">
+                        </div>
+                        <button type="button" class="remove-edu">❌ Remove</button>
+                    </div>
+                </div>
+                <button type="button" id="addEducation" class="btn-secondary">➕ Add Education</button>
+            </section>
+
+            <!-- Skills -->
+            <section class="form-section">
+                <h2>Skills</h2>
+                <div class="form-group">
+                    <label>Technical Skills (comma separated)</label>
+                    <input type="text" id="techSkills" placeholder="Python, JavaScript, React">
+                </div>
+                <div class="form-group">
+                    <label>Soft Skills (comma separated)</label>
+                    <input type="text" id="softSkills" placeholder="Leadership, Communication, Problem-solving">
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section class="form-section">
+                <h2>Certifications (Optional)</h2>
+                <div class="form-group">
+                    <input type="text" id="certifications" placeholder="AWS Certified, PMP, Google Analytics">
+                </div>
+            </section>
+
+            <button type="submit" id="generateBtn">🎯 Generate CV</button>
+            <button type="reset" class="btn-secondary" style="background:#dc3545;">🗑️ Clear All</button>
+        </form>
+
+        <!-- CV Preview -->
+        <div id="cvPreview" class="hidden">
+            <h2>📋 Your CV Preview</h2>
+            <div id="cvContent"></div>
+            <div class="action-buttons">
+                <button id="downloadPDF">📥 Download as PDF</button>
+                <button id="copyText">📋 Copy Text</button>
+                <button id="editAgain">✏️ Edit Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        // ALL JAVASCRIPT HERE - Copy from script.js
+        // Add Experience
+        document.getElementById('addExperience').addEventListener('click', function() {
+            const container = document.getElementById('experienceContainer');
+            const entry = container.querySelector('.experience-entry').cloneNode(true);
+            entry.querySelectorAll('input, textarea').forEach(input => input.value = '');
+            container.appendChild(entry);
+            entry.querySelector('.remove-exp').addEventListener('click', function() {
+                if (container.children.length > 1) entry.remove();
+            });
+        });
+
+        // Add Education
+        document.getElementById('addEducation').addEventListener('click', function() {
+            const container = document.getElementById('educationContainer');
+            const entry = container.querySelector('.education-entry').cloneNode(true);
+            entry.querySelectorAll('input').forEach(input => input.value = '');
+            container.appendChild(entry);
+            entry.querySelector('.remove-edu').addEventListener('click', function() {
+                if (container.children.length > 1) entry.remove();
+            });
+        });
+
+        // Initialize remove buttons
+        document.querySelectorAll('.remove-exp').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const container = document.getElementById('experienceContainer');
+                if (container.children.length > 1) this.closest('.experience-entry').remove();
+            });
+        });
+        document.querySelectorAll('.remove-edu').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const container = document.getElementById('educationContainer');
+                if (container.children.length > 1) this.closest('.education-entry').remove();
+            });
+        });
+
+        // Form submission
+        document.getElementById('cvForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            generateCV();
+        });
+
+        function generateCV() {
+            const fullName = document.getElementById('fullName').value || 'Your Name';
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const linkedin = document.getElementById('linkedin').value;
+            const jobTitle = document.getElementById('jobTitle').value || 'Professional';
+            const industry = document.getElementById('industry').value;
+            const summary = document.getElementById('summary').value;
+            const techSkills = document.getElementById('techSkills').value.split(',').map(s => s.trim()).filter(s => s);
+            const softSkills = document.getElementById('softSkills').value.split(',').map(s => s.trim()).filter(s => s);
+            const certifications = document.getElementById('certifications').value.split(',').map(s => s.trim()).filter(s => s);
+
+            const experienceEntries = document.querySelectorAll('.experience-entry');
+            const experiences = [];
+            experienceEntries.forEach(entry => {
+                const title = entry.querySelector('.exp-title').value;
+                const company = entry.querySelector('.exp-company').value;
+                const start = entry.querySelector('.exp-start').value;
+                const end = entry.querySelector('.exp-end').value;
+                const achievements = entry.querySelector('.exp-achievements').value.split('\n').filter(s => s.trim());
+                if (title && company) experiences.push({ title, company, start, end, achievements });
+            });
+
+            const educationEntries = document.querySelectorAll('.education-entry');
+            const educations = [];
+            educationEntries.forEach(entry => {
+                const degree = entry.querySelector('.edu-degree').value;
+                const institution = entry.querySelector('.edu-institution').value;
+                const year = entry.querySelector('.edu-year').value;
+                if (degree && institution) educations.push({ degree, institution, year });
+            });
+
+            let cvHTML = `
+                <div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: white;">
+                    <h1 style="font-size: 2.2em; margin-bottom: 5px; color: #2c3e50;">${fullName}</h1>
+                    <p style="font-size: 1.2em; color: #667eea; margin: 5px 0 15px 0;">${jobTitle}</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; color: #555; font-size: 0.95em; border-bottom: 2px solid #667eea; padding-bottom: 15px;">
+                        ${email ? `<span>📧 ${email}</span>` : ''}
+                        ${phone ? `<span>📱 ${phone}</span>` : ''}
+                        ${address ? `<span>📍 ${address}</span>` : ''}
+                        ${linkedin ? `<span>🔗 ${linkedin}</span>` : ''}
+                    </div>
+                    
+                    <h3 style="color: #2c3e50; border-bottom: 2px solid #667eea; padding-bottom: 5px; margin-top: 20px;">Professional Summary</h3>
+                    <p style="margin: 10px 0 20px 0; line-height: 1.6;">${summary || 'Experienced professional seeking a position in ' + industry + '.'}</p>
+                    
+                    <h3 style="color: #2c3e50; border-bottom: 2px solid #667eea; padding-bottom: 5px; margin-top: 20px;">Work Experience</h3>
+                    ${experiences.map(exp => `
+                        <div style="margin: 15px 0;">
+                            <h4 style="margin: 0; color: #34495e;">${exp.title} - ${exp.company}</h4>
+                            <p style="margin: 3px 0 8px 0; color: #7f8c8d; font-size: 0.9em;">${exp.start || ''} ${exp.end ? '– ' + exp.end : '– Present'}</p>
+                            ${exp.achievements.length ? `<ul style="margin: 5px 0; padding-left: 25px;">${exp.achievements.map(a => `<li>${a}</li>`).join('')}</ul>` : ''}
+                        </div>
+                    `).join('') || '<p>No experience added.</p>'}
+                    
+                    <h3 style="color: #2c3e50; border-bottom: 2px solid #667eea; padding-bottom: 5px; margin-top: 20px;">Education</h3>
+                    ${educations.map(edu => `
+                        <div style="margin: 10px 0;">
+                            <h4 style="margin: 0; color: #34495e;">${edu.degree}</h4>
+                            <p style="margin: 3px 0 0 0; color: #7f8c8d;">${edu.institution} ${edu.year ? '– ' + edu.year : ''}</p>
+                        </div>
+                    `).join('') || '<p>No education added.</p>'}
+                    
+                    <h3 style="color: #2c3e50; border-bottom: 2px solid #667eea; padding-bottom: 5px; margin-top: 20px;">Skills</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0;">
+                        ${techSkills.map(skill => `<span style="background: #667eea; color: white; padding: 6px 16px; border-radius: 20px; font-size: 0.9em;">${skill}</span>`).join('')}
+                        ${softSkills.map(skill => `<span style="background: #764ba2; color: white; padding: 6px 16px; border-radius: 20px; font-size: 0.9em;">${skill}</span>`).join('')}
+                    </div>
+                    
+                    ${certifications.length ? `
+                        <h3 style="color: #2c3e50; border-bottom: 2px solid #667eea; padding-bottom: 5px; margin-top: 20px;">Certifications</h3>
+                        <ul style="padding-left: 25px;">
+                            ${certifications.map(cert => `<li>${cert}</li>`).join('')}
+                        </ul>
+                    ` : ''}
+                    
+                    <div style="margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea;">
+                        <p style="margin: 0; font-size: 0.85em; color: #555;">CV generated by CV Builder Pro - Tailored for ${jobTitle}</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('cvContent').innerHTML = cvHTML;
+            document.getElementById('cvPreview').classList.remove('hidden');
+            document.getElementById('cvPreview').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Download PDF
+        document.getElementById('downloadPDF').addEventListener('click', function() {
+            const element = document.getElementById('cvContent');
+            const opt = {
+                margin: 1,
+                filename: 'CV_' + (document.getElementById('fullName').value.replace(/\s/g, '_') || 'document') + '.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, letterRendering: true },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        });
+
+        // Copy Text
+        document.getElementById('copyText').addEventListener('click', function() {
+            const text = document.getElementById('cvContent').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ CV text copied to clipboard!');
+            }).catch(() => {
+                alert('Could not copy. Please select and copy manually.');
+            });
+        });
+
+        // Edit Again
+        document.getElementById('editAgain').addEventListener('click', function() {
+            document.getElementById('cvPreview').classList.add('hidden');
+            document.getElementById('cvForm').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Reset form
+        document.querySelector('button[type="reset"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to clear all fields?')) {
+                document.getElementById('cvForm').reset();
+                document.querySelectorAll('input, textarea').forEach(input => {
+                    if (input.type !== 'submit' && input.type !== 'reset' && input.type !== 'button') {
+                        input.value = '';
+                    }
+                });
+                document.getElementById('cvPreview').classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
